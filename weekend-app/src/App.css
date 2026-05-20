@@ -1,0 +1,260 @@
+/* ---------------- reset & base ---------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+html,
+body {
+  background: #050505;
+  color: #ffffff;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold",
+    "Helvetica Neue Condensed Black", "Arial Black", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ---------------- page surface ---------------- */
+
+.page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 0;
+  filter: brightness(1.06) contrast(1.02) saturate(1.0);
+  pointer-events: none;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 60%,
+    rgba(0, 0, 0, 0.12) 80%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+}
+
+.abovestack,
+.foot {
+  z-index: 2;
+}
+
+/* ---------------- the "above the burner" stack ---------------- */
+
+.abovestack {
+  position: absolute;
+  top: 3vh;
+  right: clamp(20px, 4vw, 80px);
+  left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  /* Gap between the headline and the block under it (Tuesday + rows). */
+  gap: clamp(14px, 2.6vh, 38px);
+  max-width: min(58vw, 1100px);
+  pointer-events: none;
+}
+
+/* ---------------- headline (slightly smaller) ---------------- */
+
+.title {
+  margin: 0;
+  width: 100%;
+  font-weight: 900;
+  font-size: clamp(96px, 12.5vw, 250px);
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  color: rgba(255, 255, 255, 0.98);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+  text-transform: capitalize;
+  text-align: right;
+  pointer-events: none;
+}
+
+/* ---------------- countdown block ---------------- */
+
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  /* Tight gap so Tuesday sits right above the rows like a header line. */
+  gap: clamp(4px, 0.8vh, 12px);
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Tuesday row — matches the size and weight of the "days" label so it
+   visually reads as another row of the countdown. */
+.day-line {
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 72px);
+  line-height: 0.96;
+  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.82);
+  text-transform: capitalize;
+  text-align: right;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2px, 0.6vh, 10px);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(8px, 1vw, 20px);
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 72px);
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.num {
+  display: inline-block;
+  text-align: right;
+  min-width: clamp(72px, 8.4vw, 140px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.digit {
+  display: inline-block;
+}
+
+.digit.dim {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.label {
+  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.label.small {
+  font-size: 0.32em;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  margin-top: 0.4em;
+}
+
+.row.note {
+  margin-top: 2px;
+}
+
+/* ---------------- footer ---------------- */
+
+.foot {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.62);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.ctrl {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.72);
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  font-size: 9px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  padding: 0;
+}
+
+.ctrl:hover {
+  color: rgba(255, 255, 255, 1);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+.link {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  padding-bottom: 1px;
+}
+
+.link.credit {
+  opacity: 0.88;
+  letter-spacing: 0.1em;
+}
+
+/* ---------------- responsive tweaks ---------------- */
+
+@media (max-width: 1100px) {
+  .abovestack {
+    right: 3vw;
+    max-width: 70vw;
+  }
+}
+
+@media (max-width: 760px) {
+  .abovestack {
+    right: 4vw;
+    max-width: 92vw;
+    gap: 12px;
+  }
+  .title {
+    font-size: clamp(58px, 15vw, 120px);
+  }
+  .day-line,
+  .row {
+    font-size: clamp(22px, 6vw, 44px);
+  }
+  .num {
+    min-width: clamp(54px, 16vw, 96px);
+  }
+}
+
+@media (max-width: 460px) {
+  .block {
+    gap: 4px;
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>When is the weekend?</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="bg-stage" aria-hidden="true">
+      <div class="bg-layer bg-a"></div>
+      <div class="bg-layer bg-b"></div>
+      <div class="bg-tint"></div>
+    </div>
+
+    <main id="stage">
+      <h1 id="prompt">When is the weekend?</h1>
+
+      <div id="weekend-word">Weekend</div>
+      <div id="in-word">in</div>
+
+      <div id="countdown" aria-live="polite">
+        <span class="cd-num" id="cd-days">--</span><span class="cd-unit">d</span>
+        <span class="cd-num" id="cd-hours">--</span><span class="cd-unit">h</span>
+        <span class="cd-num" id="cd-mins">--</span><span class="cd-unit">m</span>
+        <span class="cd-num" id="cd-secs">--</span><span class="cd-unit">s</span>
+      </div>
+
+      <div id="we-now" hidden>
+        <div class="we-now-line">It's the weekend</div>
+        <div class="we-now-sub">ends in <span id="we-rem"></span></div>
+      </div>
+
+      <progress id="weekprog" value="0" max="100"></progress>
+    </main>
+
+    <footer id="controls">
+      <button id="pauseBtn" type="button" title="暂停/播放背景">⏸︎</button>
+      <button id="fsBtn" type="button" title="全屏">⛶</button>
+      <button id="prevBtn" type="button" title="上一张">‹</button>
+      <button id="nextBtn" type="button" title="下一张">›</button>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
